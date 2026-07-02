@@ -9,8 +9,8 @@
 <meta property="og:description" content="The Shift Stack: pre-shift energy, mid-shift hydration, post-shift recovery, day-sleep support. Built for shift workers, not gym selfies.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vytraa.com/">
-<meta name="theme-color" content="#0e0f11">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0F11'/%3E%3Cpath d='M7 7h6l3 11 3-11h6l-6.5 18h-5z' fill='%23FFB000'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102A43'/%3E%3Cpath d='M7 7h6l3 11 3-11h6l-6.5 18h-5z' fill='%23F97316'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -69,6 +69,7 @@
       </button>
     </div>
   </nav>
+  <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -78,10 +79,10 @@
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow reveal">FORMULATED FOR SHIFT WORK — NOT GYM SELFIES</p>
-      <h1 class="reveal d1">
-        Fuel for the<br>
-        <span class="amber">twelve-hour</span><br>
-        shift.
+      <h1>
+        <span class="h1-line"><span class="h1-line-inner">Fuel for the</span></span>
+        <span class="h1-line"><span class="h1-line-inner amber">twelve-hour</span></span>
+        <span class="h1-line"><span class="h1-line-inner">shift.</span></span>
       </h1>
       <p class="lede reveal d2">Clean energy, hydration and recovery built for warehouse crews, nurses, drivers — everyone who clocks in while the world sleeps. Full doses. Honest labels. No crash at hour nine.</p>
       <div class="hero-ctas reveal d3">
@@ -99,43 +100,43 @@
       <div class="hero-canisters">
         <!-- REBUILD (back left) -->
         <svg class="can can-back-l" viewBox="0 0 160 220" fill="none">
-          <rect x="14" y="18" width="132" height="192" rx="12" fill="#1B1D21"/>
-          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#2A2D33" stroke-width="1.5"/>
-          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#26292E"/>
-          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#111316"/>
-          <rect x="26" y="52" width="108" height="118" rx="4" fill="#EDE8DF"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" fill="#1F2937"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#3B4757" stroke-width="1.5"/>
+          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2E3A4C"/>
+          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#0D1420"/>
+          <rect x="26" y="52" width="108" height="118" rx="4" fill="#F8FAFC"/>
           <text x="34" y="72" class="can-no">03</text>
           <text x="34" y="104" class="can-name">RE-</text>
           <text x="34" y="130" class="can-name">BUILD</text>
-          <rect x="34" y="140" width="52" height="3" fill="#FFB000"/>
+          <rect x="34" y="140" width="52" height="3" fill="#F97316"/>
           <text x="34" y="158" class="can-sub">POST-SHIFT RECOVERY</text>
           <text x="26" y="192" class="can-brand">VYTRAA®</text>
         </svg>
         <!-- SUSTAIN (back right) -->
         <svg class="can can-back-r" viewBox="0 0 160 220" fill="none">
-          <rect x="14" y="18" width="132" height="192" rx="12" fill="#1B1D21"/>
-          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#2A2D33" stroke-width="1.5"/>
-          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#26292E"/>
-          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#111316"/>
-          <rect x="26" y="52" width="108" height="118" rx="4" fill="#EDE8DF"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" fill="#1F2937"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#3B4757" stroke-width="1.5"/>
+          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2E3A4C"/>
+          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#0D1420"/>
+          <rect x="26" y="52" width="108" height="118" rx="4" fill="#F8FAFC"/>
           <text x="34" y="72" class="can-no">02</text>
           <text x="34" y="104" class="can-name">SUS-</text>
           <text x="34" y="130" class="can-name">TAIN</text>
-          <rect x="34" y="140" width="52" height="3" fill="#FFB000"/>
+          <rect x="34" y="140" width="52" height="3" fill="#F97316"/>
           <text x="34" y="158" class="can-sub">MID-SHIFT HYDRATION</text>
           <text x="26" y="192" class="can-brand">VYTRAA®</text>
         </svg>
         <!-- IGNITE (front center) -->
         <svg class="can can-front" viewBox="0 0 160 220" fill="none">
-          <rect x="14" y="18" width="132" height="192" rx="12" fill="#212429"/>
-          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#33373E" stroke-width="1.5"/>
-          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2D3138"/>
-          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#15171A"/>
-          <rect x="26" y="52" width="108" height="118" rx="4" fill="#FFB000"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" fill="#2A3648"/>
+          <rect x="14" y="18" width="132" height="192" rx="12" stroke="#475569" stroke-width="1.5"/>
+          <ellipse cx="80" cy="18" rx="66" ry="10" fill="#38455A"/>
+          <ellipse cx="80" cy="14" rx="58" ry="8" fill="#101826"/>
+          <rect x="26" y="52" width="108" height="118" rx="4" fill="#F97316"/>
           <text x="34" y="72" class="can-no on-amber">01</text>
           <text x="34" y="104" class="can-name on-amber">IG-</text>
           <text x="34" y="130" class="can-name on-amber">NITE</text>
-          <rect x="34" y="140" width="52" height="3" fill="#0E0F11"/>
+          <rect x="34" y="140" width="52" height="3" fill="#111827"/>
           <text x="34" y="158" class="can-sub on-amber">PRE-SHIFT ENERGY</text>
           <text x="26" y="192" class="can-brand">VYTRAA®</text>
         </svg>
@@ -144,7 +145,7 @@
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
           <text class="badge-text"><textPath href="#circ">THIRD-PARTY TESTED · EVERY BATCH ·</textPath></text>
-          <path d="M46 44h9l5 17 5-17h9l-9.8 32h-8.4z" fill="#FFB000"/>
+          <path d="M46 44h9l5 17 5-17h9l-9.8 32h-8.4z" fill="#F97316"/>
         </svg>
       </div>
     </div>
@@ -194,12 +195,12 @@
         <div class="pc-visual pc-amber">
           <span class="pc-num" aria-hidden="true">01</span>
           <svg class="pc-can" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-            <rect x="14" y="18" width="132" height="192" rx="12" fill="#212429"/>
-            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2D3138"/>
-            <rect x="26" y="52" width="108" height="118" rx="4" fill="#FFB000"/>
+            <rect x="14" y="18" width="132" height="192" rx="12" fill="#2A3648"/>
+            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#38455A"/>
+            <rect x="26" y="52" width="108" height="118" rx="4" fill="#F97316"/>
             <text x="34" y="84" class="can-name on-amber">IG-</text>
             <text x="34" y="110" class="can-name on-amber">NITE</text>
-            <rect x="34" y="122" width="52" height="3" fill="#0E0F11"/>
+            <rect x="34" y="122" width="52" height="3" fill="#111827"/>
             <text x="34" y="140" class="can-sub on-amber">PRE-SHIFT ENERGY</text>
             <text x="26" y="192" class="can-brand">VYTRAA®</text>
           </svg>
@@ -225,12 +226,12 @@
         <div class="pc-visual">
           <span class="pc-num" aria-hidden="true">02</span>
           <svg class="pc-can" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1B1D21"/>
-            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#26292E"/>
-            <rect x="26" y="52" width="108" height="118" rx="4" fill="#EDE8DF"/>
+            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1F2937"/>
+            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2E3A4C"/>
+            <rect x="26" y="52" width="108" height="118" rx="4" fill="#F8FAFC"/>
             <text x="34" y="84" class="can-name">SUS-</text>
             <text x="34" y="110" class="can-name">TAIN</text>
-            <rect x="34" y="122" width="52" height="3" fill="#FFB000"/>
+            <rect x="34" y="122" width="52" height="3" fill="#F97316"/>
             <text x="34" y="140" class="can-sub">MID-SHIFT HYDRATION</text>
             <text x="26" y="192" class="can-brand">VYTRAA®</text>
           </svg>
@@ -256,12 +257,12 @@
         <div class="pc-visual">
           <span class="pc-num" aria-hidden="true">03</span>
           <svg class="pc-can" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1B1D21"/>
-            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#26292E"/>
-            <rect x="26" y="52" width="108" height="118" rx="4" fill="#EDE8DF"/>
+            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1F2937"/>
+            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2E3A4C"/>
+            <rect x="26" y="52" width="108" height="118" rx="4" fill="#F8FAFC"/>
             <text x="34" y="84" class="can-name">RE-</text>
             <text x="34" y="110" class="can-name">BUILD</text>
-            <rect x="34" y="122" width="52" height="3" fill="#FFB000"/>
+            <rect x="34" y="122" width="52" height="3" fill="#F97316"/>
             <text x="34" y="140" class="can-sub">POST-SHIFT RECOVERY</text>
             <text x="26" y="192" class="can-brand">VYTRAA®</text>
           </svg>
@@ -287,12 +288,12 @@
         <div class="pc-visual">
           <span class="pc-num" aria-hidden="true">04</span>
           <svg class="pc-can" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1B1D21"/>
-            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#26292E"/>
-            <rect x="26" y="52" width="108" height="118" rx="4" fill="#EDE8DF"/>
+            <rect x="14" y="18" width="132" height="192" rx="12" fill="#1F2937"/>
+            <ellipse cx="80" cy="18" rx="66" ry="10" fill="#2E3A4C"/>
+            <rect x="26" y="52" width="108" height="118" rx="4" fill="#F8FAFC"/>
             <text x="34" y="84" class="can-name">SHUT-</text>
             <text x="34" y="110" class="can-name">DOWN</text>
-            <rect x="34" y="122" width="52" height="3" fill="#FFB000"/>
+            <rect x="34" y="122" width="52" height="3" fill="#F97316"/>
             <text x="34" y="140" class="can-sub">DAY-SLEEP SUPPORT</text>
             <text x="26" y="192" class="can-brand">VYTRAA®</text>
           </svg>
@@ -337,7 +338,7 @@
   <div class="container">
     <p class="eyebrow reveal">A DAY IN THE STACK</p>
     <h2 class="reveal d1">Timed to the clock<br>you actually punch.</h2>
-    <ol class="timeline">
+    <ol class="timeline" id="timeline">
       <li class="tl-item reveal d1">
         <span class="tl-time">04:10</span>
         <div class="tl-body">

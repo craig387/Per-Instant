@@ -12,6 +12,9 @@ const CHECKOUT_URLS = {
   bundle:   "",
 };
 
+/* Arm the headline mask as early as possible (see .js-pre in CSS) */
+document.body.classList.add("js-pre");
+
 document.addEventListener("DOMContentLoaded", () => {
   /* Wire checkout buttons */
   document.querySelectorAll("[data-sku]").forEach((btn) => {
@@ -41,6 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* Headline reveal — next frame so the transition actually runs */
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => document.body.classList.add("js-in"))
+  );
 
   /* Scroll reveals */
   const revealEls = document.querySelectorAll(".reveal");
@@ -112,6 +121,88 @@ document.addEventListener("DOMContentLoaded", () => {
       ([e]) => { atFooter = e.isIntersecting; update(); },
       { threshold: 0.05 }
     ).observe(footer);
+  }
+
+  /* Magnetic buttons — gentle pull toward the cursor (desktop only) */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.classList.add("magnetic");
+      const strength = 0.22;
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        btn.style.setProperty("--mx", `${dx * strength}px`);
+        btn.style.setProperty("--my", `${dy * strength}px`);
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--mx", "0px");
+        btn.style.setProperty("--my", "0px");
+      });
+    });
+  }
+
+  /* Product card tilt — max ~4.5deg, resets on leave (desktop only) */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".product-card").forEach((card) => {
+      card.classList.add("tilt");
+      const max = 4.5;
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--ry", `${(px * max * 2).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${(-py * max * 2).toFixed(2)}deg`);
+        card.style.setProperty("--lift", "-6px");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--lift", "0px");
+      });
+    });
+  }
+
+  /* Scroll-linked: nav progress hairline + timeline fill + node activation */
+  const navProgress = document.getElementById("navProgress");
+  const timeline = document.getElementById("timeline");
+  const tlItems = timeline ? Array.from(timeline.querySelectorAll(".tl-item")) : [];
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const doc = document.documentElement;
+      if (navProgress) {
+        const max = doc.scrollHeight - doc.clientHeight;
+        navProgress.style.setProperty(
+          "--scroll-progress",
+          (max > 0 ? window.scrollY / max : 0).toFixed(4)
+        );
+      }
+      if (timeline) {
+        const r = timeline.getBoundingClientRect();
+        const anchor = window.innerHeight * 0.62; // fill reaches ~2/3 down the viewport
+        const p = Math.min(Math.max((anchor - r.top) / r.height, 0), 1);
+        timeline.style.setProperty("--tl-progress", p.toFixed(4));
+        tlItems.forEach((item) => {
+          item.classList.toggle(
+            "active",
+            item.getBoundingClientRect().top + 40 <= anchor
+          );
+        });
+      }
+    });
+  };
+  if (reduceMotion) {
+    // Static state: full line, all nodes lit
+    if (timeline) timeline.style.setProperty("--tl-progress", "1");
+    tlItems.forEach((i) => i.classList.add("active"));
+    if (navProgress) navProgress.style.display = "none";
+  } else {
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* Newsletter — front-end validation; point the fetch at your
